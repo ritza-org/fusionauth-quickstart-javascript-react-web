@@ -1,62 +1,44 @@
-# Quickstart: React app with FusionAuth
+# FusionAuth Quickstart: React SPA
 
-This repository contains an React app that works with a locally running instance of [FusionAuth](https://fusionauth.io/), the authentication and authorization platform.
+This repository contains:
 
-## Setup
+- a locally-hosted FusionAuth authorization server that runs in a container group
+- frontend React code for each step of the quickstart
 
-### Prerequisites
+For full instructions, see the [FusionAuth React Quickstart](https://fusionauth.io/docs/quickstarts/quickstart-react).
 
-- [Node](https://nodejs.org/en/download/): This will be needed to run the React app.
-- [Docker](https://www.docker.com): The quickest way to stand up FusionAuth.
-  - (Alternatively, you can [Install FusionAuth Manually](https://fusionauth.io/docs/v1/tech/installation-guide/)).
+## Dependencies
 
-### FusionAuth Installation via Docker
+* [Node.js](https://nodejs.org/en/download) v22+
+* [Docker](https://docs.docker.com/get-started/get-docker/) v23+
+* On macOS and Windows, one of the following container management tools:
+  * [OrbStack](https://docs.orbstack.dev/quick-start) (run `docker context use orbstack` after installation to use Orbstack for `docker compose` commands)
+  * [Podman](https://podman.io/docs/installation) (in the commands below, replace `docker` with `podman`)
+  * [Docker desktop](https://www.docker.com/products/docker-desktop/)
 
-In the root of this project directory (next to this README) are two files [a Docker compose file](./docker-compose.yml) and an [environment variables configuration file](./.env). Assuming you have Docker installed on your machine, you can stand up FusionAuth up on your machine with:
+## Install and Start FusionAuth
 
-```
-docker compose up -d
-```
+To install and run FusionAuth locally:
 
-The FusionAuth configuration files also make use of a unique feature of FusionAuth, called [Kickstart](https://fusionauth.io/docs/v1/tech/installation-guide/kickstart): when FusionAuth comes up for the first time, it will look at the [Kickstart file](./kickstart/kickstart.json) and mimic API calls to configure FusionAuth for use when it is first run.
+1. Navigate to the `fusionauth-backend` directory.
+1. Run the following Docker compose command:
+   ```console
+   docker compose up -d
+   ```
+1. Once the compose process completes, you should see the `fusionauth-backend` container group in your container management tool. This group contains containers called `fusionauth`, `db`, and `search`. To access FusionAuth, visit [http://localhost:9011/admin](http://localhost:9011/admin).
+1. You can access your FusionAuth admin dashboard with the username `admin@example.com` and the password `password`.
 
-> **NOTE**: If you ever want to reset the FusionAuth system, delete the volumes created by docker compose by executing `docker compose down -v`.
+## Set Up the React App
 
-FusionAuth will be initially configured with these settings:
+To run any step of the quickstart:
 
-- Your client Id is: `e9fdb985-9173-4e01-9d73-ac2d60d1dc8e`
-- Your client secret is: `super-secret-secret-that-should-be-regenerated-for-production`
-- Your example username is `richard@example.com` and your password is `password`.
-- Your admin username is `admin@example.com` and your password is `password`.
-- Your fusionAuthBaseUrl is [`http://localhost:9011/`](http://localhost:9011)
-
-You can log into the [FusionAuth admin UI](http://localhost:9011/admin) and look around if you want, but with Docker/Kickstart you don't need to.
-
-### React complete-application
-
-The `complete-application` directory contains a minimal React app configured to authenticate with locally running FusionAuth.
-
-Install dependencies and run the React app with:
-
-```
-cd complete-application
-npm i
-npm run dev
-```
-
-Now vist the React app at [http://localhost:3000](http://localhost:3000)
-You can log in with a user preconfigured during Kickstart, `richard@example.com` with the password of `password`.
-
-### Further Information
-
-Visit https://fusionauth.io/docs/quickstarts/quickstart-javascript-react-web for a step by step guide on how to build this React app integrated with FusionAuth from scratch.
-
-### Troubleshooting
-
-- I get `This site can’t be reached  localhost refused to connect.` when I click the Login button
-
-Ensure FusionAuth is running in the Docker container. You should be able to login as the admin user, `admin@example.com` with the password of `password` at http://localhost:9011/admin
-
-### Maintaining this repo
-
-> Please note that code snippets from this repository are pulled into [this tutorial](https://fusionauth.io/docs/quickstarts/quickstart-javascript-react-web) on the fusionauth site. Please consider this when making changes here.
+1. Navigate into the `react-frontend-steps/<name-of-step>` folder.
+1. Run the following command to install dependencies:
+   ```console
+   npm install
+   ```
+1. Run the following command to start the app:
+   ```console
+   npm run dev
+   ```
+1. To use the React app, visit the URL displayed in your terminal.
